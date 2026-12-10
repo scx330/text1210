@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>甘味處 · 雅 | 日本和菓子與傳統甜品美學</title>
+  <meta name="description" content="一果一世界，品味四季流轉的日式甘味。探索傳統和菓子、宇治抹茶甜品與茶道搭配哲學。" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Noto Serif TC (明體/襯線) & Noto Sans TC (黑體/無襯線) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            matcha: {
+              DEFAULT: '#4A5D23',
+              light: '#647C33',
+              dark: '#354418',
+              pale: '#EEF2E6'
+            },
+            washi: {
+              DEFAULT: '#F8F5EE',
+              dark: '#EFEAE0',
+              border: '#E2DDD2'
+            },
+            sakura: {
+              DEFAULT: '#E8B4B8',
+              light: '#F5DCE0',
+              dark: '#C98A8F'
+            },
+            sumi: {
+              DEFAULT: '#2C2C2C',
+              muted: '#5C5C5C',
+              light: '#8A8A8A'
+            }
+          },
+          fontFamily: {
+            serif: ['"Shippori Mincho"', '"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          boxShadow: {
+            'washi': '0 10px 30px -10px rgba(44, 44, 44, 0.08)',
+            'washi-hover': '0 20px 40px -15px rgba(74, 93, 35, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 和紙細微紋理背景與日式細節樣式 */
+    body {
+      background-color: #F8F5EE;
+      color: #2C2C2C;
+      background-image: radial-gradient(rgba(74, 93, 35, 0.04) 1px, transparent 0),
+                        radial-gradient(rgba(232, 180, 184, 0.05) 1px, #F8F5EE 0);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      overflow-x: hidden;
+    }
+
+    /* 直書樣式 (Vertical Writing) */
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+    }
+
+    /* 細膩卷軸美化 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F5EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9C3B5;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4A5D23;
+    }
+
+    /* 櫻花飄落微動畫 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* 卡片淡入過渡 */
+    .fade-in-up {
+      animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 傳統麻葉紋裝飾線 */
+    .japanese-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #D5CFC2 20%, #4A5D23 50%, #D5CFC2 80%, transparent);
+    }
+
+    /* 真實攝影圖片和紙相框微調 */
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: #EFEAE0;
+    }
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 20px rgba(44, 44, 44, 0.08);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sakura/40 selection:text-sumi">
+
+  <!-- ==================== 1. 頂部導覽列 (Navigation) ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-washi/90 backdrop-blur-md border-b border-washi-border/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- 品牌標誌 -->
+        <a href="#" class="flex items-center space-x-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-full bg-matcha flex items-center justify-center text-washi shadow-sm group-hover:bg-matcha-dark transition-colors relative overflow-hidden">
+            <!-- 家紋風格SVG標誌 -->
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="16" cy="16" r="12" stroke-opacity="0.4"/>
+              <path d="M16 6 C19 11, 22 14, 16 16 C10 14, 13 11, 16 6 Z" fill="#E8B4B8" stroke="none"/>
+              <path d="M16 26 C19 21, 22 18, 16 16 C10 18, 13 21, 16 26 Z" fill="currentColor" fill-opacity="0.8" stroke="none"/>
+              <path d="M6 16 C11 13, 14 10, 16 16 C14 22, 11 19, 6 16 Z" fill="currentColor" fill-opacity="0.5" stroke="none"/>
+              <path d="M26 16 C21 13, 18 10, 16 16 C18 22, 21 19, 26 16 Z" fill="currentColor" fill-opacity="0.5" stroke="none"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-widest text-sumi block leading-none">甘味處 · 雅</span>
+            <span class="text-[10px] tracking-[0.25em] text-matcha uppercase block mt-1">Kanmidokoro Miyabi</span>
+          </div>
+        </a>
+
+        <!-- 桌機版導覽連結 -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#showcase" class="text-sm font-medium text-sumi hover:text-matcha transition-colors tracking-wider py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-matcha hover:after:w-full after:transition-all">精選甜品</a>
+          <a href="#culture" class="text-sm font-medium text-sumi hover:text-matcha transition-colors tracking-wider py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-matcha hover:after:w-full after:transition-all">和菓子文化</a>
+          <a href="#quiz" class="text-sm font-medium text-sumi hover:text-matcha transition-colors tracking-wider py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-matcha hover:after:w-full after:transition-all">今日甘味占卜</a>
+          <a href="#footer" class="text-sm font-medium text-sumi hover:text-matcha transition-colors tracking-wider py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-matcha hover:after:w-full after:transition-all">店鋪資訊</a>
+          <a href="#showcase" class="px-5 py-2.5 rounded-full bg-matcha text-washi text-xs tracking-widest hover:bg-matcha-dark transition-all shadow-sm">
+            四季菜單
+          </a>
+        </nav>
+
+        <!-- 手機版漢堡按鈕 -->
+        <button id="mobile-menu-btn" aria-label="開啟選單" class="md:hidden p-2.5 rounded-lg text-sumi hover:bg-washi-dark focus:outline-none transition-colors">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M10 17h10" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版展開選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-washi border-b border-washi-border px-6 pt-3 pb-6 space-y-3 shadow-lg">
+      <a href="#showcase" class="mobile-link block py-2.5 text-base font-serif text-sumi hover:text-matcha border-b border-washi-border/50">精選甜品 · 銘菓一覽</a>
+      <a href="#culture" class="mobile-link block py-2.5 text-base font-serif text-sumi hover:text-matcha border-b border-washi-border/50">和菓子文化 · 五感與茶道</a>
+      <a href="#quiz" class="mobile-link block py-2.5 text-base font-serif text-sumi hover:text-matcha border-b border-washi-border/50">四季限定 · 今日甘味測驗</a>
+      <a href="#footer" class="mobile-link block py-2.5 text-base font-serif text-sumi hover:text-matcha">店鋪資訊 · GitHub 部署指南</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. 主視覺區 (Hero Section) ==================== -->
+  <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+    <!-- 背景侘寂水墨暈染圓形裝飾 -->
+    <div class="absolute top-20 -right-24 w-96 h-96 rounded-full bg-sakura/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 -left-24 w-80 h-80 rounded-full bg-matcha/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- 左側：文字與詩意標語 -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-washi-dark border border-washi-border text-xs tracking-[0.2em] text-matcha font-medium">
+            <span class="w-2 h-2 rounded-full bg-sakura"></span>
+            <span>京都宇治 · 職人手作甘味</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-sumi leading-[1.35] tracking-wide">
+            一果一世界，<br />
+            品味<span class="text-matcha relative inline-block">四季流轉<span class="absolute bottom-1 left-0 w-full h-2 bg-sakura/40 -z-10"></span></span>的<br class="sm:hidden" />日式甘味
+          </h1>
+
+          <p class="text-sumi-muted text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
+            和菓子被譽為「日本飲食文化中的花朵」。承襲侘寂（Wabi-Sabi）美學，將春櫻、夏螢、秋楓與冬雪凝縮於方寸之間，佐以一碗現刷宇治抹茶，靜享片刻寧靜時光。
+          </p>
+
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#showcase" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-matcha text-washi font-medium tracking-widest text-sm hover:bg-matcha-dark transition-all shadow-md hover:shadow-lg flex items-center justify-center space-x-2">
+              <span>探索菜單</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#quiz" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-transparent border border-sumi/30 text-sumi font-medium tracking-widest text-sm hover:border-matcha hover:text-matcha transition-all flex items-center justify-center space-x-2">
+              <span>尋找今日命定甘味</span>
+            </a>
+          </div>
+
+          <!-- 節氣小語 -->
+          <div class="pt-6 flex items-center justify-center lg:justify-start space-x-6 text-xs text-sumi-light tracking-widest">
+            <div class="flex items-center space-x-1.5">
+              <span class="text-matcha font-serif font-bold">春</span><span>· 櫻餅</span>
+            </div>
+            <span>|</span>
+            <div class="flex items-center space-x-1.5">
+              <span class="text-matcha font-serif font-bold">夏</span><span>· 水信玄餅</span>
+            </div>
+            <span>|</span>
+            <div class="flex items-center space-x-1.5">
+              <span class="text-matcha font-serif font-bold">秋</span><span>· 栗子蒙布朗</span>
+            </div>
+            <span>|</span>
+            <div class="flex items-center space-x-1.5">
+              <span class="text-matcha font-serif font-bold">冬</span><span>· 抹茶大福</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：日式藝術構圖（真實宇治抹茶與和菓子茶席攝影 + 直書俳句） -->
+        <div class="lg:col-span-5 relative flex justify-center items-center">
+          <div class="relative w-full max-w-md aspect-square rounded-[2rem] bg-washi-dark/90 border border-washi-border p-5 sm:p-6 flex items-center justify-center shadow-washi animate-float">
+            
+            <!-- 右上角直書詩句標籤 -->
+            <div class="absolute top-4 right-4 z-20 writing-vertical font-serif text-xs sm:text-sm tracking-[0.35em] text-sumi bg-washi/90 backdrop-blur-sm px-2 py-3 rounded-lg border border-washi-border shadow-sm select-none">
+              一期一會・茶禪一味
+            </div>
+
+            <!-- 左下角朱印章 -->
+            <div class="absolute bottom-4 left-4 z-20 w-11 h-11 bg-washi/95 backdrop-blur-sm border-2 border-sakura-dark/85 rounded-sm flex items-center justify-center text-sakura-dark font-serif font-bold text-xs leading-tight shadow-sm select-none rotate-[-4deg]">
+              甘味<br/>雅製
+            </div>
+
+            <!-- 真實茶席與和菓子攝影圖框 -->
+            <div class="photo-frame w-full h-full rounded-[1.5rem] border border-washi-border">
+              <img 
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Matcha_and_wagashi.jpg?width=900" 
+                alt="京都宇治手刷抹茶與季節上生菓子茶席實景" 
+                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x800/EFEAE0/4A5D23?text=%E5%AE%87%E6%B2%BB%E6%8A%B9%E8%8C%B6%E8%88%87%E5%92%8C%E8%8F%93%E5%AD%90';"
+              />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="japanese-divider max-w-5xl mx-auto"></div>
+
+  <!-- ==================== 3. 精選日本甜品展示區 (Interactive Showcase) ==================== -->
+  <section id="showcase" class="py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- 區塊標題 -->
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-serif tracking-[0.3em] text-matcha uppercase block">Seasonal & Classic Wagashi</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sumi tracking-wide">精選日本甜品銘菓</h2>
+        <p class="text-sumi-muted text-sm sm:text-base font-light">
+          點擊任意甜品卡片，細閱其歷史淵源、職人手作原料與專屬茶飲搭配建議。
+        </p>
+      </div>
+
+      <!-- 分類篩選按鈕 -->
+      <div id="filter-buttons" class="flex flex-wrap justify-center gap-2.5 sm:gap-4 mb-12" role="tablist">
+        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium tracking-wider transition-all bg-matcha text-washi shadow-sm">
+          全部銘菓 (8)
+        </button>
+        <button data-filter="traditional" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium tracking-wider transition-all bg-washi-dark text-sumi hover:bg-matcha/10 border border-washi-border">
+          傳統和菓子
+        </button>
+        <button data-filter="matcha" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium tracking-wider transition-all bg-washi-dark text-sumi hover:bg-matcha/10 border border-washi-border">
+          抹茶系列
+        </button>
+        <button data-filter="seasonal" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium tracking-wider transition-all bg-washi-dark text-sumi hover:bg-matcha/10 border border-washi-border">
+          季節限定
+        </button>
+      </div>
+
+      <!-- 甜品卡片網格容器 -->
+      <div id="sweets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+        <!-- 由 JavaScript 動態渲染 8 款經典日本甜品 -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 4. 和菓子與茶道文化專區 (Culture & Pairing) ==================== -->
+  <section id="culture" class="py-20 lg:py-28 bg-washi-dark/60 border-y border-washi-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- 左側：五感藝術 -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-serif tracking-[0.3em] text-matcha uppercase block">The Art of Five Senses</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sumi leading-snug">
+            和菓子：凝縮自然美學的<br />「五感藝術」
+          </h2>
+          <p class="text-sumi-muted leading-relaxed font-light">
+            日本料理講究季節感，而和菓子更是將「五感」發揮到極致。從職人在掌心捏塑出的四季形態，到充滿文學詩意的「銘（名字）」，每一口都是對自然的敬畏與禮讚。
+          </p>
+
+          <!-- 五感列表卡片 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-washi border border-washi-border/80 flex items-start space-x-3.5">
+              <span class="w-8 h-8 rounded-full bg-sakura/30 text-sumi font-serif font-bold flex items-center justify-center shrink-0">視</span>
+              <div>
+                <h4 class="font-serif font-bold text-sumi text-sm">視覺 · 色彩與季語</h4>
+                <p class="text-xs text-sumi-muted mt-1 leading-relaxed">以淡雅天然色澤描繪春櫻、夏水、秋楓、冬雪之姿。</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-washi border border-washi-border/80 flex items-start space-x-3.5">
+              <span class="w-8 h-8 rounded-full bg-matcha/20 text-matcha font-serif font-bold flex items-center justify-center shrink-0">味</span>
+              <div>
+                <h4 class="font-serif font-bold text-sumi text-sm">味覺 · 內斂的甘甜</h4>
+                <p class="text-xs text-sumi-muted mt-1 leading-relaxed">嚴選北海道十勝紅豆與和三盆糖，甜而不膩、餘韻清雅。</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-washi border border-washi-border/80 flex items-start space-x-3.5">
+              <span class="w-8 h-8 rounded-full bg-sakura/30 text-sumi font-serif font-bold flex items-center justify-center shrink-0">觸</span>
+              <div>
+                <h4 class="font-serif font-bold text-sumi text-sm">觸覺 · 細膩的口感</h4>
+                <p class="text-xs text-sumi-muted mt-1 leading-relaxed">黑文字竹籤切開時的微阻力，與入口即化的綿密質地。</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-washi border border-washi-border/80 flex items-start space-x-3.5">
+              <span class="w-8 h-8 rounded-full bg-matcha/20 text-matcha font-serif font-bold flex items-center justify-center shrink-0">嗅</span>
+              <div>
+                <h4 class="font-serif font-bold text-sumi text-sm">嗅覺 · 草木清香</h4>
+                <p class="text-xs text-sumi-muted mt-1 leading-relaxed">鹽漬櫻葉、柚子皮、桂皮與現磨抹茶交織的自然芬芳。</p>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2 p-4 rounded-2xl bg-washi border border-washi-border/80 flex items-start space-x-3.5">
+              <span class="w-8 h-8 rounded-full bg-sumi/10 text-sumi font-serif font-bold flex items-center justify-center shrink-0">聽</span>
+              <div>
+                <h4 class="font-serif font-bold text-sumi text-sm">聽覺 · 詩意的銘文（菓銘）</h4>
+                <p class="text-xs text-sumi-muted mt-1 leading-relaxed">每款和菓子皆有取自和歌或俳句的雅緻名字，如「花筏」、「水無月」，在品嚐前便已在心中喚起風景。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：茶道搭配哲學 -->
+        <div class="lg:col-span-6 bg-washi rounded-3xl p-6 sm:p-8 lg:p-10 border border-washi-border shadow-washi space-y-6">
+          <div class="flex items-center justify-between border-b border-washi-border pb-4">
+            <div>
+              <span class="text-xs tracking-[0.2em] text-matcha block">TEA PAIRING PHILOSOPHY</span>
+              <h3 class="font-serif text-2xl font-bold text-sumi mt-1">甘味與日本茶的平衡美學</h3>
+            </div>
+            <!-- 茶筅 SVG 小圖示 -->
+            <svg class="w-10 h-10 text-matcha" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="16" y="4" width="8" height="10" rx="2"/>
+              <path d="M16 14 C10 20, 9 28, 12 34 M24 14 C30 20, 31 28, 28 34 M18 14 C15 22, 15 30, 17 35 M22 14 C25 22, 25 30, 23 35 M20 14 L20 36"/>
+            </svg>
+          </div>
+
+          <p class="text-sm text-sumi-muted leading-relaxed">
+            在傳統茶道中，享用和菓子必須在飲茶之前。甘甜的豆餡先溫潤味蕾，隨後飲下一口微苦回甘的日本茶，兩者在口中交融出「苦甘相濟」的和諧境界。
+          </p>
+
+          <div class="space-y-4">
+            <!-- 搭配 1 -->
+            <div class="p-4 rounded-2xl bg-matcha-pale/60 border border-matcha/20">
+              <div class="flex items-center justify-between">
+                <h4 class="font-serif font-bold text-matcha-dark">宇治抹茶（薄茶 / 濃茶）</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-matcha text-washi">適合高甜度生菓子</span>
+              </div>
+              <p class="text-xs text-sumi-muted mt-2 leading-relaxed">
+                茶香濃郁、帶有微苦與海苔鮮味（Umami），最適合搭配甜度較高的紅豆餡上生菓子、櫻餅或銅鑼燒，能完美中和甜膩感。
+              </p>
+            </div>
+
+            <!-- 搭配 2 -->
+            <div class="p-4 rounded-2xl bg-washi-dark/70 border border-washi-border">
+              <div class="flex items-center justify-between">
+                <h4 class="font-serif font-bold text-sumi">京都焙茶（Hojicha）</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-sumi/80 text-washi">適合栗子 / 黃豆粉系</span>
+              </div>
+              <p class="text-xs text-sumi-muted mt-2 leading-relaxed">
+                經高溫烘焙散發溫潤木質與焦糖香氣，咖啡因低且不苦澀，與蕨餅、團子或栗子蒙布朗搭配最能襯托堅果與穀物香氣。
+              </p>
+            </div>
+
+            <!-- 搭配 3 -->
+            <div class="p-4 rounded-2xl bg-sakura-light/40 border border-sakura/40">
+              <div class="flex items-center justify-between">
+                <h4 class="font-serif font-bold text-sumi">靜岡玉露 / 上等煎茶</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-sakura-dark text-washi">適合清爽透明感甜品</span>
+              </div>
+              <p class="text-xs text-sumi-muted mt-2 leading-relaxed">
+                茶湯清澈翠綠、滋味甘鮮爽口，適合搭配水信玄餅、寒天或大福，保留食材最純粹的清甜原味。
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 互動式「今日甘味推薦測驗」 (Interactive Quiz) ==================== -->
+  <section id="quiz" class="py-20 lg:py-28">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="bg-washi rounded-[2rem] border border-washi-border shadow-washi p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        <!-- 角落裝飾 -->
+        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-matcha/10 pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-sakura/20 pointer-events-none"></div>
+
+        <div class="text-center max-w-xl mx-auto mb-8 relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-sakura/30 text-sumi text-xs tracking-widest font-medium mb-3">
+            INTERACTIVE PAIRING
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sumi">今日甘味與茶飲占卜</h2>
+          <p class="text-sm text-sumi-muted mt-2">
+            依循此刻的心情與偏好的口感，為您挑選最適合的一期一會甘味組合。
+          </p>
+        </div>
+
+        <!-- 步驟 1：選擇口感與心情 -->
+        <div id="quiz-form" class="space-y-8 relative z-10">
+          <div>
+            <label class="block font-serif font-bold text-sumi text-base mb-3 text-center">
+              一、此刻偏愛哪種口感與風味？
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="texture-options">
+              <button type="button" data-value="refreshing" class="quiz-opt-texture p-4 rounded-2xl border border-washi-border bg-washi-dark/40 hover:border-matcha transition-all text-center group">
+                <span class="text-2xl block mb-1">💧</span>
+                <span class="font-serif font-bold text-sm text-sumi block">清爽水潤</span>
+                <span class="text-[11px] text-sumi-light mt-0.5 block">晶瑩透涼、無負擔</span>
+              </button>
+              <button type="button" data-value="rich" class="quiz-opt-texture p-4 rounded-2xl border border-washi-border bg-washi-dark/40 hover:border-matcha transition-all text-center group">
+                <span class="text-2xl block mb-1">🍵</span>
+                <span class="font-serif font-bold text-sm text-sumi block">濃郁醇厚</span>
+                <span class="text-[11px] text-sumi-light mt-0.5 block">茶韻深長、綿密細緻</span>
+              </button>
+              <button type="button" data-value="chewy" class="quiz-opt-texture p-4 rounded-2xl border border-washi-border bg-washi-dark/40 hover:border-matcha transition-all text-center group">
+                <span class="text-2xl block mb-1">🍡</span>
+                <span class="font-serif font-bold text-sm text-sumi block">軟糯 Q 彈</span>
+                <span class="text-[11px] text-sumi-light mt-0.5 block">麻糬米香、療癒嚼勁</span>
+              </button>
+              <button type="button" data-value="seasonal" class="quiz-opt-texture p-4 rounded-2xl border border-washi-border bg-washi-dark/40 hover:border-matcha transition-all text-center group">
+                <span class="text-2xl block mb-1">🌸</span>
+                <span class="font-serif font-bold text-sm text-sumi block">四季風雅</span>
+                <span class="text-[11px] text-sumi-light mt-0.5 block">花果香氣、儀式感</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-serif font-bold text-sumi text-base mb-3 text-center">
+              二、現在的心情寫照是？
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="mood-options">
+              <button type="button" data-value="calm" class="quiz-opt-mood p-3.5 rounded-xl border border-washi-border bg-washi-dark/40 hover:border-matcha transition-all text-sm font-medium text-sumi">
+                🌿 想靜心沉澱、放慢腳步
+              </button>
+              <button type="button" data-value="happy" class="quiz-opt-mood p-3.5 rounded-xl border border-washi-border bg-washi-dark/40 hover:border-matcha transition-all text-sm font-medium text-sumi">
+                ☀️ 心情明朗、想犒賞自己
+              </button>
+              <button type="button" data-value="nostalgic" class="quiz-opt-mood p-3.5 rounded-xl border border-washi-border bg-washi-dark/40 hover:border-matcha transition-all text-sm font-medium text-sumi">
+                🏮 懷念京都街角的溫暖氣息
+              </button>
+            </div>
+          </div>
+
+          <div class="text-center pt-2">
+            <button id="get-recommendation-btn" type="button" class="px-8 py-3.5 rounded-full bg-matcha text-washi font-medium tracking-widest text-sm hover:bg-matcha-dark transition-all shadow-md disabled:opacity-50">
+              揭曉今日命定甘味
+            </button>
+            <p id="quiz-hint" class="text-xs text-sakura-dark mt-2 hidden">請先選擇一種偏好口感與心情喔！</p>
+          </div>
+        </div>
+
+        <!-- 推薦結果顯示區 -->
+        <div id="quiz-result" class="hidden relative z-10 fade-in-up">
+          <div class="bg-washi-dark/80 rounded-2xl p-6 sm:p-8 border border-matcha/30 flex flex-col md:flex-row items-center gap-6">
+            <div id="result-visual" class="photo-frame w-36 h-36 sm:w-44 sm:h-44 rounded-2xl bg-washi border border-washi-border shrink-0 shadow-sm">
+              <!-- 動態插入推薦甜品真實照片 -->
+            </div>
+            <div class="flex-1 text-center md:text-left space-y-2.5">
+              <div class="inline-flex items-center space-x-2 text-xs text-matcha font-bold tracking-widest">
+                <span>今日推薦御菓子</span>
+                <span>·</span>
+                <span id="result-jp-name"></span>
+              </div>
+              <h3 id="result-name" class="font-serif text-2xl sm:text-3xl font-bold text-sumi"></h3>
+              <p id="result-reason" class="text-sm text-sumi-muted leading-relaxed"></p>
+              
+              <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-2">
+                <span class="px-3 py-1 rounded-full bg-matcha text-washi text-xs">
+                  最佳茶飲：<strong id="result-tea"></strong>
+                </span>
+                <span class="px-3 py-1 rounded-full bg-sakura/40 text-sumi text-xs">
+                  甜度：<strong id="result-sweetness"></strong>
+                </span>
+              </div>
+
+              <div class="pt-4 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                <button id="result-detail-btn" type="button" class="px-5 py-2 rounded-full bg-sumi text-washi text-xs tracking-wider hover:bg-matcha transition-colors">
+                  查看完整歷史與原料
+                </button>
+                <button id="reset-quiz-btn" type="button" class="px-5 py-2 rounded-full border border-sumi/30 text-sumi text-xs tracking-wider hover:bg-washi transition-colors">
+                  重新占卜
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. 頁尾與 GitHub Pages 部署指南 (Footer) ==================== -->
+  <footer id="footer" class="bg-sumi text-washi pt-16 pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-washi/15">
+        
+        <!-- 品牌與模擬店鋪資訊 -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-9 h-9 rounded-full bg-matcha flex items-center justify-center text-washi font-serif font-bold">
+              雅
+            </div>
+            <span class="font-serif text-xl font-bold tracking-widest">甘味處 · 雅</span>
+          </div>
+          <p class="text-washi/70 text-sm leading-relaxed font-light">
+            致力於傳遞日本和菓子的四季之美與茶道款待精神（Omotenashi）。本網站為靜態網頁展示作品，適合部署於 GitHub Pages。
+          </p>
+          <div class="text-xs text-washi/60 space-y-1.5 pt-2">
+            <p>📍 本店地址：京都市東山區祇園町南側 570-12（模擬店鋪）</p>
+            <p>🕒 營業時間：10:00 – 18:30（每週三公休）</p>
+            <p>🍵 茶席預約：075-555-0192</p>
+          </div>
+        </div>
+
+        <!-- 網站導覽 -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-serif font-bold text-sm tracking-widest text-sakura">網站導覽</h4>
+          <ul class="space-y-2 text-sm text-washi/75">
+            <li><a href="#showcase" class="hover:text-sakura transition-colors">精選日本甜品一覽</a></li>
+            <li><a href="#culture" class="hover:text-sakura transition-colors">五感藝術與茶道搭配</a></li>
+            <li><a href="#quiz" class="hover:text-sakura transition-colors">今日甘味與茶飲占卜</a></li>
+          </ul>
+        </div>
+
+        <!-- GitHub Pages 部署說明提示小區塊 -->
+        <div class="md:col-span-4">
+          <div class="p-5 rounded-2xl bg-washi/5 border border-washi/15 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2 text-sakura">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <h4 class="font-serif font-bold text-sm tracking-wider">GitHub Pages 快速部署提示</h4>
+              </div>
+              <button id="open-deploy-guide" class="text-[11px] underline text-washi/70 hover:text-washi">詳細步驟</button>
+            </div>
+            <ol class="text-xs text-washi/75 space-y-1.5 list-decimal list-inside leading-relaxed">
+              <li>在 GitHub 建立新的公開 Repository（例如 <code class="bg-washi/10 px-1.5 py-0.5 rounded text-sakura">wagashi-site</code>）。</li>
+              <li>將本檔案命名為 <code class="bg-washi/10 px-1.5 py-0.5 rounded text-sakura">index.html</code> 並上傳至根目錄。</li>
+              <li>前往 <strong>Settings → Pages</strong>，Source 選擇 <code class="bg-washi/10 px-1.5 py-0.5 rounded">main</code> 分支並儲存即可上線！</li>
+            </ol>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-washi/50 gap-4">
+        <p>© 2026 甘味處 · 雅 (Kanmidokoro Miyabi). All Rights Reserved.</p>
+        <p class="font-serif tracking-widest">和敬清寂 · 四季甘味</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 詳細介紹彈窗 (Sweet Detail Modal) ==================== -->
+  <div id="sweet-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-sumi/60 backdrop-blur-sm transition-opacity" role="dialog" aria-modal="true">
+    <div class="bg-washi rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-washi-border shadow-2xl relative fade-in-up">
+      
+      <!-- 關閉按鈕 -->
+      <button id="close-modal-btn" aria-label="關閉視窗" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-washi-dark/90 hover:bg-matcha hover:text-washi text-sumi flex items-center justify-center transition-colors shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="p-6 sm:p-8 lg:p-10">
+        <!-- 頂部視覺與標題 -->
+        <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-washi-border">
+          <div id="modal-image-container" class="photo-frame w-40 h-40 sm:w-44 sm:h-44 rounded-2xl bg-washi-dark border border-washi-border shrink-0 shadow-sm">
+            <!-- 動態真實甜品照片 -->
+          </div>
+          <div class="text-center sm:text-left space-y-2">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <span id="modal-category-badge" class="px-3 py-0.5 rounded-full bg-matcha/15 text-matcha text-xs font-medium"></span>
+              <span id="modal-season-badge" class="px-3 py-0.5 rounded-full bg-sakura/30 text-sumi text-xs font-medium"></span>
+            </div>
+            <p id="modal-jp-name" class="font-serif text-sm tracking-[0.25em] text-sumi-light"></p>
+            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-sumi"></h3>
+            <p id="modal-short-desc" class="text-sm text-sumi-muted"></p>
+          </div>
+        </div>
+
+        <!-- 詳細內容區塊 -->
+        <div class="py-6 space-y-5">
+          <div>
+            <h4 class="font-serif font-bold text-matcha text-sm tracking-wider mb-1.5 flex items-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-matcha mr-2"></span>歷史淵源與文化故事
+            </h4>
+            <p id="modal-history" class="text-sm text-sumi leading-relaxed font-light"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-washi-dark/70 border border-washi-border">
+              <h4 class="font-serif font-bold text-sumi text-sm mb-1.5">🌾 主要職人原料</h4>
+              <p id="modal-ingredients" class="text-xs text-sumi-muted leading-relaxed"></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-matcha-pale/70 border border-matcha/20">
+              <h4 class="font-serif font-bold text-matcha-dark text-sm mb-1.5">🍵 最佳搭配茶品</h4>
+              <p id="modal-pairing" class="text-xs text-sumi leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- 甜度與口感指標 -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-washi-border text-xs text-sumi-muted">
+            <div class="flex items-center space-x-2">
+              <span>甜度指數：</span>
+              <span id="modal-sweetness-dots" class="font-bold text-matcha tracking-widest"></span>
+            </div>
+            <div>
+              <span>口感特徵：<strong id="modal-texture-tag" class="text-sumi"></strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GitHub 部署完整教學彈窗 ==================== -->
+  <div id="deploy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sumi/60 backdrop-blur-sm">
+    <div class="bg-washi rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-washi-border shadow-2xl relative fade-in-up">
+      <button id="close-deploy-btn" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-washi-dark hover:bg-matcha hover:text-washi flex items-center justify-center transition-colors">
+        ✕
+      </button>
+      <h3 class="font-serif text-xl font-bold text-sumi mb-2">如何將本網站部署至 GitHub Pages？</h3>
+      <p class="text-xs text-sumi-muted mb-4">本網站為單一 HTML 檔案，無需編譯或建置工具，三分鐘即可擁有免費專屬網址：</p>
+      <div class="space-y-3 text-xs text-sumi leading-relaxed bg-washi-dark p-4 rounded-2xl border border-washi-border">
+        <p><strong>步驟 1：</strong>登入 GitHub，點擊右上角 <code>+</code> → <strong>New repository</strong>，輸入專案名稱（例如 <code>japanese-sweets</code>），設為 <strong>Public</strong>。</p>
+        <p><strong>步驟 2：</strong>點擊 <strong>Add file → Upload files</strong>，將本網頁存成 <code>index.html</code> 並上傳，點擊 <strong>Commit changes</strong>。</p>
+        <p><strong>步驟 3：</strong>進入專案上方的 <strong>Settings</strong> → 左側選單 <strong>Pages</strong>。</p>
+        <p><strong>步驟 4：</strong>在 <strong>Build and deployment / Branch</strong> 下拉選單選擇 <code>main</code> 與 <code>/ (root)</code>，點擊 <strong>Save</strong>。等待約 1 分鐘後重新整理，上方即會出現您的專屬網站網址！</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JavaScript 資料與互動邏輯 ==================== -->
+  <script>
+    /**
+     * 8 款經典日本甜品資料庫（嚴格圖文對題真實攝影版本）
+     * 每張圖片來源皆精準對應 Wikimedia Commons 該款日本甜品真實照片，並附完整 onerror 備援機制
+     */
+    const sweetsData = [
+      {
+        id: 'sakura-mochi',
+        name: '櫻餅',
+        jpName: '桜餅 · Sakura Mochi',
+        category: 'seasonal',
+        categoryLabel: '季節限定 · 春',
+        season: '春季（3月–4月）',
+        textureKey: 'seasonal',
+        textureLabel: '微鹹清香 · 軟糯',
+        sweetness: 3,
+        tea: '宇治薄茶 / 煎茶',
+        shortDesc: '淡粉色道明寺糯米包裹細膩紅豆餡，外裹鹽漬大島櫻葉，鹹甜交織春意。',
+        history: '起源於江戶時代享保二年（1717年），東京向島長命寺的門衛山本新六利用隅田川堤防落下的櫻葉醃漬後包裹和菓子，大受賞花遊客歡迎。關西地區則改良為使用顆粒感的「道明寺粉」製作。',
+        ingredients: '道明寺糯米粉、北海道十勝紅豆沙、伊豆大島鹽漬櫻花葉、天然紅麴色素。',
+        pairing: '搭配「宇治薄茶」或「上等煎茶」，茶湯的鮮爽能襯托櫻葉獨特的香豆素（Coumarin）芬芳。',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sakura_mochi.JPG?width=800',
+        imageAlt: '粉紅色道明寺櫻餅包裹翠綠鹽漬櫻葉的真實照片'
+      },
+      {
+        id: 'matcha-daifuku',
+        name: '宇治抹茶大福',
+        jpName: '宇治抹茶大福 · Matcha Daifuku',
+        category: 'matcha',
+        categoryLabel: '抹茶系列',
+        season: '四季皆宜',
+        textureKey: 'chewy',
+        textureLabel: '柔滑軟糯 · 爆漿茶香',
+        sweetness: 3,
+        tea: '京都焙茶 / 玄米茶',
+        shortDesc: '如嬰兒肌膚般柔軟的翠綠麻糬外皮，包裹細膩紅豆與石臼現磨宇治抹茶內餡。',
+        history: '大福原稱「腹太餅」，寓意食用後飽足感十足，後取吉祥諧音改稱「大福」。將京都宇治最高級的一番茶抹茶融入麻糬外皮與豆沙內餡中，成為現代日式甘味中最具代表性的名品。',
+        ingredients: '滋賀縣羽二重糯米粉、宇治一番茶石臼抹茶、北海道紅豆沙、白鳳豆沙。',
+        pairing: '因甜點本身抹茶與草本茶韻極為濃郁，建議搭配香氣溫潤、無苦澀味的「京都焙茶」或「玄米茶」。',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yomogi_daifuku.jpg?width=800',
+        imageAlt: '翠綠色軟糯日式抹茶草餅大福的真實照片'
+      },
+      {
+        id: 'sanshoku-dango',
+        name: '三色花見團子',
+        jpName: '三色団子 · Sanshoku Dango',
+        category: 'traditional',
+        categoryLabel: '傳統和菓子',
+        season: '春季賞花',
+        textureKey: 'chewy',
+        textureLabel: '彈牙米香 · 清甜不膩',
+        sweetness: 2,
+        tea: '宇治抹茶 / 玉露',
+        shortDesc: '粉、白、綠三色圓潤團子串於竹籤，象徵春櫻綻放、殘雪消融與新綠萌芽。',
+        history: '起源於安土桃山時代豐臣秀吉舉辦的「醍醐花見」賞花盛宴。三種顏色蘊含日本傳統色彩美學：櫻花粉代表春花、純白代表冬雪未盡、艾草綠代表初夏新綠，是賞櫻時節不可或缺的經典點心。',
+        ingredients: '日本國產上新粉（粳米粉）、糯米粉、天然艾草嫩葉、紅麴、和三盆糖。',
+        pairing: '甜度清雅且富有純粹米香，搭配微苦回甘的「手刷宇治抹茶」最能凸顯米香甘甜。',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hanami_dango_and_green_tea.jpg?width=800',
+        imageAlt: '粉白綠三色花見團子搭配日本綠茶的真實照片'
+      },
+      {
+        id: 'dorayaki',
+        name: '職人銅鑼燒',
+        jpName: 'どら焼き · Dorayaki',
+        category: 'traditional',
+        categoryLabel: '傳統和菓子',
+        season: '四季皆宜',
+        textureKey: 'rich',
+        textureLabel: '鬆軟蜂蜜香 · 顆粒紅豆',
+        sweetness: 4,
+        tea: '宇治濃茶 / 煎茶',
+        shortDesc: '銅板現煎出均勻焦糖色的蜂蜜餅皮，夾入慢火熬煮的飽滿十勝紅豆粒餡。',
+        history: '傳說平安時代武將源義經的家臣武藏坊辨慶受傷時，受農家照料，臨行前將隨身銅鑼贈予農家，農家便以銅鑼為鐵板煎烤麵餅夾豆餡，因而得名「銅鑼燒」。',
+        ingredients: '日本小麥粉、百花蜂蜜、放牧雞蛋、北海道十勝大納言紅豆、清酒。',
+        pairing: '蜂蜜與紅豆的甜度較為飽滿，最適合搭配茶韻厚實的「宇治抹茶」或「深蒸煎茶」平衡甜度。',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/2016-08-08_Dorayaki_on_a_porcelain_plate.jpg?width=800',
+        imageAlt: '置於白瓷盤上的金黃焦糖色日式銅鑼燒真實照片'
+      },
+      {
+        id: 'mizu-shingen',
+        name: '水信玄餅',
+        jpName: '水信玄餅 · Mizu Shingen Mochi',
+        category: 'seasonal',
+        categoryLabel: '季節限定 · 夏',
+        season: '夏季（6月–8月）',
+        textureKey: 'refreshing',
+        textureLabel: '晶瑩剔透 · 入口即化',
+        sweetness: 2,
+        tea: '冷泡玉露 / 煎茶',
+        shortDesc: '宛如山泉凝結的透明水滴，佐以香氣濃郁的京黃豆粉與沖繩波照間島黑糖蜜。',
+        history: '發源自日本山梨縣白州町，當地以南阿爾卑斯山脈的頂級名水聞名。職人以極低比例的寒天凝結天然礦泉水，常溫下僅能維持 30 分鐘形狀，被譽為「賞味期限只有半小時的夢幻水滴」。',
+        ingredients: '天然山泉水、岐阜縣頂級寒天粉、丹波黑豆黃豆粉、沖繩純黑糖蜜。',
+        pairing: '極致清爽的水潤口感，適合搭配「冷泡靜岡玉露」或「焙茶」，享受夏日消暑的清涼感。',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mizu_Shingen_Mochi,_black_syrup_(27871976812).jpg?width=800',
+        imageAlt: '晶瑩剔透水滴狀水信玄餅佐黃豆粉與黑糖蜜的真實照片'
+      },
+      {
+        id: 'taiyaki',
+        name: '薄皮鯛魚燒',
+        jpName: '鯛焼き · Taiyaki',
+        category: 'traditional',
+        categoryLabel: '傳統和菓子',
+        season: '秋冬暖心',
+        textureKey: 'rich',
+        textureLabel: '外酥內軟 · 溫熱香甜',
+        sweetness: 4,
+        tea: '京都焙茶 / 番茶',
+        shortDesc: '象徵吉祥喜慶的鯛魚造型，薄脆外皮從魚頭到魚尾皆填滿熱騰騰的紅豆餡。',
+        history: '誕生於明治42年（1909年）東京麻布十番的「浪花家總本店」。當時平民難得吃到昂貴的真鯛，店家便將今川燒模具改為鯛魚形狀，寓意「喜慶有餘」，成為日本國民最喜愛的街頭暖心甜品。',
+        ingredients: '低筋小麥粉、北海道紅豆、三溫糖、少許海鹽提味。',
+        pairing: '熱呼呼的烤餅香氣與「溫熱京都焙茶」是絕配，焙茶的炭焙香能讓整體風味更顯沉穩。',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Taiyaki.jpg?width=800',
+        imageAlt: '剛出爐金黃酥脆的日式鯛魚燒真實照片'
+      },
+      {
+        id: 'warabimochi',
+        name: '宇治抹茶蕨餅',
+        jpName: '抹茶わらび餅 · Matcha Warabimochi',
+        category: 'matcha',
+        categoryLabel: '抹茶系列',
+        season: '春夏清涼',
+        textureKey: 'refreshing',
+        textureLabel: '滑嫩冰涼 · 彈潤爽口',
+        sweetness: 2,
+        tea: '煎茶 / 宇治薄茶',
+        shortDesc: '以珍貴本蕨粉慢火攪拌冷卻，裹上濃厚宇治抹茶粉，冰涼滑順、茶韻悠長。',
+        history: '蕨餅自平安時代便是醍醐天皇最喜愛的宮廷點心。傳統作法需從野生蕨菜根部提取澱粉，質感比一般糯米更為晶瑩滑嫩，冷藏後裹上抹茶粉與黃豆粉，是京都夏季最具代表性的清涼甘味。',
+        ingredients: '日本國產本蕨粉、蓮藕粉、宇治抹茶粉、和三盆糖。',
+        pairing: '搭配「冷泡煎茶」或「溫熱抹茶」，能感受抹茶粉在舌尖化開的雙重茶香層次。',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Matcha_warabimochi.jpg?width=800',
+        imageAlt: '裹滿翠綠宇治抹茶粉的冰涼軟糯蕨餅真實照片'
+      },
+      {
+        id: 'chestnut-mont-blanc',
+        name: '和栗蒙布朗',
+        jpName: '和栗モンブラン · Waguri Mont Blanc',
+        category: 'seasonal',
+        categoryLabel: '季節限定 · 秋',
+        season: '秋季（9月–11月）',
+        textureKey: 'seasonal',
+        textureLabel: '絲滑綿密 · 栗香醇厚',
+        sweetness: 3,
+        tea: '宇治濃茶 / 焙茶',
+        shortDesc: '極細現擠日本和栗泥如秋山層疊，內藏綿密鮮奶油與整顆糖漬澀皮栗。',
+        history: '結合法式甜點工藝與日本「和洋折衷」美學的代表作。嚴選日本產量稀少的熊本與茨城縣和栗，以職人特製細孔擠花嘴層層堆疊，重現京都嵐山秋日山巒的優雅線條。',
+        ingredients: '日本國產和栗、糖漬澀皮栗、和三盆糖蛋白霜、北海道無糖鮮奶油。',
+        pairing: '和栗的濃郁堅果香氣，最適合搭配「京都手炒焙茶」或「宇治手刷抹茶」，展現秋日奢華茶席體驗。',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mont-Blanc-cake.jpg?width=800',
+        imageAlt: '細緻栗子泥絲線堆疊並點綴栗子的日式蒙布朗真實照片'
+      }
+    ];
+
+    /**
+     * 產生帶有優雅載入過渡與斷線備援機制 (onerror) 的真實圖片標籤
+     */
+    function createSweetImageHTML(sweet, extraClasses = '') {
+      const encodedName = encodeURIComponent(sweet.name);
+      const fallbackUrl = `https://placehold.co/800x600/EFEAE0/4A5D23?text=${encodedName}`;
+      return `
+        <img 
+          src="${sweet.image}" 
+          alt="${sweet.imageAlt}" 
+          loading="lazy"
+          class="w-full h-full object-cover object-center ${extraClasses}"
+          onerror="this.onerror=null; this.src='${fallbackUrl}';"
+        />
+      `;
+    }
+
+    // ==================== 渲染甜品卡片 ====================
+    const sweetsGrid = document.getElementById('sweets-grid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    function renderSweetnessDots(level) {
+      let dots = '';
+      for (let i = 1; i <= 5; i++) {
+        dots += i <= level ? '●' : '○';
+      }
+      return dots;
+    }
+
+    function renderSweets(filter = 'all') {
+      sweetsGrid.innerHTML = '';
+      const filtered = filter === 'all' 
+        ? sweetsData 
+        : sweetsData.filter(item => item.category === filter);
+
+      filtered.forEach((sweet, index) => {
+        const card = document.createElement('article');
+        card.className = 'group bg-washi rounded-3xl border border-washi-border p-4 sm:p-5 flex flex-col justify-between shadow-washi hover:shadow-washi-hover hover:-translate-y-1.5 transition-all duration-300 cursor-pointer fade-in-up';
+        card.style.animationDelay = `${index * 60}ms`;
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `查看 ${sweet.name} 詳細介紹`);
+
+        card.innerHTML = `
+          <div>
+            <!-- 頂部標籤與甜度 -->
+            <div class="flex items-center justify-between text-[11px] mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-washi-dark text-matcha font-medium border border-washi-border">
+                ${sweet.categoryLabel}
+              </span>
+              <span class="text-sumi-light tracking-widest" title="甜度 ${sweet.sweetness}/5">
+                甜度 <span class="text-matcha">${renderSweetnessDots(sweet.sweetness)}</span>
+              </span>
+            </div>
+
+            <!-- 真實甜品攝影展示區 -->
+            <div class="photo-frame w-full h-44 rounded-2xl border border-washi-border/80 mb-4">
+              ${createSweetImageHTML(sweet, 'group-hover:scale-105 transition-transform duration-500')}
+            </div>
+
+            <!-- 名稱與簡介 -->
+            <p class="font-serif text-xs text-sumi-light tracking-widest">${sweet.jpName}</p>
+            <h3 class="font-serif text-xl font-bold text-sumi mt-0.5 group-hover:text-matcha transition-colors">
+              ${sweet.name}
+            </h3>
+            <p class="text-xs text-sumi-muted mt-2 leading-relaxed line-clamp-2">
+              ${sweet.shortDesc}
+            </p>
+          </div>
+
+          <!-- 底部茶飲搭配與查看提示 -->
+          <div class="pt-4 mt-4 border-t border-washi-border/80 flex items-center justify-between text-xs">
+            <span class="text-matcha-dark font-medium truncate pr-2">
+              🍵 ${sweet.tea}
+            </span>
+            <span class="text-sumi-light group-hover:text-matcha group-hover:translate-x-1 transition-all shrink-0 font-serif">
+              詳閱 →
+            </span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openSweetModal(sweet));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openSweetModal(sweet);
+          }
+        });
+
+        sweetsGrid.appendChild(card);
+      });
+    }
+
+    // 分類按鈕切換邏輯
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-matcha', 'text-washi', 'shadow-sm');
+          b.classList.add('bg-washi-dark', 'text-sumi', 'border', 'border-washi-border');
+        });
+        btn.classList.remove('bg-washi-dark', 'text-sumi', 'border', 'border-washi-border');
+        btn.classList.add('bg-matcha', 'text-washi', 'shadow-sm');
+
+        renderSweets(btn.dataset.filter);
+      });
+    });
+
+    // ==================== 詳細介紹彈窗 (Modal) 邏輯 ====================
+    const sweetModal = document.getElementById('sweet-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openSweetModal(sweet) {
+      document.getElementById('modal-image-container').innerHTML = createSweetImageHTML(sweet);
+      document.getElementById('modal-category-badge').textContent = sweet.categoryLabel;
+      document.getElementById('modal-season-badge').textContent = sweet.season;
+      document.getElementById('modal-jp-name').textContent = sweet.jpName;
+      document.getElementById('modal-title').textContent = sweet.name;
+      document.getElementById('modal-short-desc').textContent = sweet.shortDesc;
+      document.getElementById('modal-history').textContent = sweet.history;
+      document.getElementById('modal-ingredients').textContent = sweet.ingredients;
+      document.getElementById('modal-pairing').textContent = sweet.pairing;
+      document.getElementById('modal-sweetness-dots').textContent = renderSweetnessDots(sweet.sweetness);
+      document.getElementById('modal-texture-tag').textContent = sweet.textureLabel;
+
+      sweetModal.classList.remove('hidden');
+      sweetModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSweetModal() {
+      sweetModal.classList.add('hidden');
+      sweetModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeSweetModal);
+    sweetModal.addEventListener('click', (e) => {
+      if (e.target === sweetModal) closeSweetModal();
+    });
+
+    // ==================== 互動式「今日甘味推薦測驗」邏輯 ====================
+    let selectedTexture = null;
+    let selectedMood = null;
+    let currentRecommendedSweet = null;
+
+    const textureBtns = document.querySelectorAll('.quiz-opt-texture');
+    const moodBtns = document.querySelectorAll('.quiz-opt-mood');
+    const recommendBtn = document.getElementById('get-recommendation-btn');
+    const quizHint = document.getElementById('quiz-hint');
+    const quizForm = document.getElementById('quiz-form');
+    const quizResult = document.getElementById('quiz-result');
+
+    textureBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        textureBtns.forEach(b => b.classList.remove('border-matcha', 'bg-matcha-pale', 'ring-2', 'ring-matcha/30'));
+        btn.classList.add('border-matcha', 'bg-matcha-pale', 'ring-2', 'ring-matcha/30');
+        selectedTexture = btn.dataset.value;
+        quizHint.classList.add('hidden');
+      });
+    });
+
+    moodBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        moodBtns.forEach(b => b.classList.remove('border-matcha', 'bg-matcha-pale', 'ring-2', 'ring-matcha/30'));
+        btn.classList.add('border-matcha', 'bg-matcha-pale', 'ring-2', 'ring-matcha/30');
+        selectedMood = btn.dataset.value;
+        quizHint.classList.add('hidden');
+      });
+    });
+
+    recommendBtn.addEventListener('click', () => {
+      if (!selectedTexture || !selectedMood) {
+        quizHint.classList.remove('hidden');
+        return;
+      }
+
+      // 依據口感與心情匹配最適合的甜品
+      const candidates = sweetsData.filter(s => s.textureKey === selectedTexture);
+      let chosen = candidates[0];
+      if (candidates.length > 1) {
+        if (selectedMood === 'calm') chosen = candidates[0];
+        else if (selectedMood === 'happy') chosen = candidates[candidates.length - 1];
+        else chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      }
+
+      currentRecommendedSweet = chosen;
+
+      const moodReasons = {
+        calm: `在想放慢腳步、靜心沉澱的時刻，${chosen.name}能為您帶來內斂而平靜的茶席時光。`,
+        happy: `在心情明朗、想好好犒賞自己的今天，${chosen.name}豐富的層次與甘甜最能點亮好心情！`,
+        nostalgic: `若您正懷念京都古街的溫暖氛圍，這款充滿歷史故事的${chosen.name}將帶您重溫那份感動。`
+      };
+
+      document.getElementById('result-visual').innerHTML = createSweetImageHTML(chosen);
+      document.getElementById('result-jp-name').textContent = chosen.jpName;
+      document.getElementById('result-name').textContent = chosen.name;
+      document.getElementById('result-reason').textContent = moodReasons[selectedMood] + chosen.shortDesc;
+      document.getElementById('result-tea').textContent = chosen.tea;
+      document.getElementById('result-sweetness').textContent = `${chosen.sweetness} / 5`;
+
+      quizForm.classList.add('hidden');
+      quizResult.classList.remove('hidden');
+    });
+
+    document.getElementById('result-detail-btn').addEventListener('click', () => {
+      if (currentRecommendedSweet) openSweetModal(currentRecommendedSweet);
+    });
+
+    document.getElementById('reset-quiz-btn').addEventListener('click', () => {
+      quizResult.classList.add('hidden');
+      quizForm.classList.remove('hidden');
+    });
+
+    // ==================== 手機版漢堡選單與部署教學彈窗 ====================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // GitHub 部署說明 Modal
+    const deployModal = document.getElementById('deploy-modal');
+    document.getElementById('open-deploy-guide').addEventListener('click', () => {
+      deployModal.classList.remove('hidden');
+      deployModal.classList.add('flex');
+    });
+    document.getElementById('close-deploy-btn').addEventListener('click', () => {
+      deployModal.classList.add('hidden');
+      deployModal.classList.remove('flex');
+    });
+    deployModal.addEventListener('click', (e) => {
+      if (e.target === deployModal) {
+        deployModal.classList.add('hidden');
+        deployModal.classList.remove('flex');
+      }
+    });
+
+    // 支援 ESC 鍵關閉彈窗
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSweetModal();
+        deployModal.classList.add('hidden');
+        deployModal.classList.remove('flex');
+      }
+    });
+
+    // 初始化頁面渲染
+    renderSweets('all');
+  </script>
+</body>
+</html>
